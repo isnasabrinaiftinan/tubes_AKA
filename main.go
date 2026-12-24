@@ -6,9 +6,7 @@ import (
 	"time"
 )
 
-// Fungsi pembantu untuk mengukur waktu eksekusi (dalam milidetik)
 func ukurWaktu(data []RankItem, fungsiSort func([]RankItem)) float64 {
-	// Salin data agar iteratif & rekursif mengurutkan data yang sama persis
 	salinan := make([]RankItem, len(data))
 	copy(salinan, data)
 
@@ -21,7 +19,7 @@ func ukurWaktu(data []RankItem, fungsiSort func([]RankItem)) float64 {
 
 func main() {
 	namaFile := "dataset/rating.csv"
-	kolomIndex := 0 // 0 = userId, 1 = movieId
+	kolomIndex := 0
 
 	items, err := bacaDataset(namaFile, kolomIndex)
 	if err != nil {
@@ -29,10 +27,8 @@ func main() {
 	}
 	fmt.Printf("Total ID unik terbaca: %d\n\n", len(items))
 
-	// Variasi ukuran input (n) untuk diuji
 	daftarN := []int{10, 100, 1000, 5000, 10000, 50000, 100000}
 
-	// Cetak header tabel
 	fmt.Printf("%-12s | %-18s | %-18s\n", "Ukuran (n)", "Iteratif (ms)", "Rekursif (ms)")
 	fmt.Println("-------------------------------------------------------")
 
